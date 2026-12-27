@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Link ❤️</title>
+
+<style>
+:root {
+  --pink: #f7b8d0;
+  --hot: #d52e72;
+  --deep: #8e2450;
+  --pale: #fff0f6;
+  --teal: #164e63;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: var(--pale);
+  color: var(--deep);
+}
+
+button, input, textarea { font: inherit; }
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.panel {
+  width: min(100%, 520px);
+  background: white;
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 12px 35px #9d3d641c;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  color: var(--deep);
+}
+
+h2 { color: #a52c61; }
+
+p { line-height: 1.9; }
+
+input, textarea {
+  width: 100%;
+  border: 2px solid #f3b0ca;
+  border-radius: 14px;
+  padding: 14px;
+  background: white;
+  color: black;
+  outline: none;
+  text-align: center;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 20px;
+  background: var(--hot);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: white;
+  color: var(--hot);
+  border: 2px solid var(--hot);
+}
+
+.stack {
+  display: grid;
+  gap: 15px;
+}
+
+.heart {
+  font-size: 112px;
+  cursor: pointer;
+  animation: pulse 1.3s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+
+.count-number {
+  font-size: 100px;
+  color: var(--hot);
+  font-weight: bold;
+}
+
+#home {
+  display: none;
+  min-height: 100vh;
+  padding: 18px 14px 35px;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.hero, .section {
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 8px 24px #9d3d6410;
+}
+
+.hero {
+  background: var(--pink);
+  text-align: center;
+}
+
+.hero h1 { margin-bottom: 6px; }
+
+.section h2 { text-align: center; }
+
+.timer-grid {
+  background: var(--teal);
+  padding: 12px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.unit {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 5px;
+  text-align: center;
+}
+
+.unit strong {
+  display: block;
+  color: var(--teal);
+  font-size: 25px;
+}
+
+.unit span {
+  font-size: 13px;
+  color: var(--teal);
+}
+
+.timer-grid .unit:nth-child(5) { grid-column: 2; }
+.timer-grid .unit:nth-child(6) { grid-column: 3; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.flip-card {
+  min-height: 140px;
+  background: #f3a5c3;
+  border-radius: 18px;
+  padding: 18px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #762345;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1.8;
+  transition: .2s;
+}
+
+.flip-card:active {
+  transform: scale(.97);
+}
+
+.hearts-divider {
+  text-align: center;
+  color: var(--hot);
+  font-size: 25px;
+  letter-spacing: 5px;
+}
+
+.message-box {
+  background: var(--teal);
+  border-radius: 18px;
+  padding: 16px;
+  color: white;
+  line-height: 2;
+  text-align: center;
+}
+
+.message-box h2 {
+  color: white;
+}
+
+.message-box textarea {
+  background: white;
+  color: #111;
+  text-align: right;
+}
+
+.message-text {
+  background: white;
+  color: var(--teal);
+  border-radius: 14px;
+  padding: 16px;
+  line-height: 2;
+  text-align: center;
+}
+
+.small {
+  font-size: 13px;
+  color: #9b5271;
+}
+
+footer {
+  text-align: center;
+  color: var(--deep);
+  font-weight: bold;
+  padding: 8px;
+}
+
+@media(max-width:420px) {
+  .panel { padding: 20px; }
+  .timer-grid { gap: 6px; padding: 8px; }
+  .unit { padding: 10px 3px; }
+  .flip-card { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الرمز -->
+<section class="screen" id="codeScreen">
+  <div class="panel stack">
+    <h1>Heart Link ❤️</h1>
+    <p>في حاجة حلوة مستنياكي</p>
+    <div style="font-size:48px">🔒</div>
+    <p>اكتبي الرمز عشان تدخلي</p>
+
+    <!-- الرمز ظاهر -->
+    <input
+      id="codeInput"
+      type="text"
+      placeholder="اكتبي الرمز هنا"
+      autocomplete="off"
+    >
+
+    <button id="enterBtn">دخول ❤️</button>
+    <p class="small" id="codeError"></p>
+  </div>
+</section>
+
+<!-- شاشة القلب -->
+<section class="screen" id="heartScreen" style="display:none">
+  <div class="panel stack">
+    <h1>أهلًا بيكي ❤️</h1>
+    <div class="heart" id="heartButton">❤️</div>
+    <h2>دوسي على القلب</h2>
+    <p>في مفاجأة صغيرة مستنياكي</p>
+  </div>
+</section>
+
+<!-- شاشة المفاجأة -->
+<section class="screen" id="surpriseScreen" style="display:none">
+  <div class="panel stack">
+    <div style="font-size:58px">🎁</div>
+    <h1>خدي نفس جامد للمفاجأة يا بنوتي</h1>
+    <button id="startCountdown">ابدأ العد</button>
+  </div>
+</section>
+
+<!-- العد التنازلي -->
+<section class="screen" id="countdownScreen" style="display:none">
+  <div class="panel stack">
+    <h1>استعدي يا بنوتي ❤️</h1>
+    <div class="count-number" id="countNumber">10</div>
+    <p>ثواني وتبدأ المفاجأة</p>
+  </div>
+</section>
+
+<!-- الصفحة الرئيسية -->
+<main id="home">
+<div class="wrap">
+
+<header class="hero">
+  <h1>Heart Link ❤️</h1>
+  <p>كل حكايتنا في مكان واحد</p>
+</header>
+
+<!-- عداد التعارف -->
+<section class="section">
+  <h2>عداد التعارف 💗</h2>
+
+  <button class="secondary" id="toggleTimer">
+    افتحي عداد التعارف
+  </button>
+
+  <div id="timerArea" style="display:none;margin-top:14px">
+    <div class="timer-grid" id="timerGrid"></div>
+    <p class="small">من 1 أكتوبر 2023 ❤️</p>
+  </div>
+</section>
+
+<!-- الكروت -->
+<section class="section">
+  <h2>حاجات عايزة أقولها ليكي 💌</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<div class="hearts-divider">
+  ♡ ♡ ♡ ♡ ♡ ♡ ♡
+</div>
+
+<!-- الوعود بنفس استايل الكروت -->
+<section class="section">
+  <h2>وعود بابا ليكي 💗</h2>
+  <div class="cards" id="promiseCards"></div>
+</section>
+
+<!-- اكتبي رسالتك بنفس استايل العداد -->
+<section class="section">
+  <div class="message-box">
+    <h2>نصيحه بابا لبنوته 💌</h2>
+
+    <textarea
+      id="note"
+      rows="15"
+      placeholder="بصي بقا يا عسل نصيحتي ليكي 
+انك دايما تقدري علي لي حاجه وكل حاجه البيت عندك او التعب أو اي حاجه تبقي قادره وقدها لانك اصلا غير انك شاطره بس انتي كنتي قادره وانا مش موجود فما بالك بقا وانا موجود تبقي قادره يا عسل وكمان انتي وعداني 
+و دايما تعملي ب وعدوك معايا واعتقد انتي فاكره مش لازم اقولهم يعني 
+بصي افكرك انك وعدتيني انك تبقي قادره علي كل حاجة وكمان في موضوع الصحاب كمان تقدري تبقي لوحدك عادي و تهتمي بالمذاكره ثم المذاكره ثم المذاكره يا رودينا دي اهم حاجه تحفظي عليها و تاخدي كل حاجة بجديه علشان بقا الكام سنه دول يعدو و تحققي كلمك الي نفسك فيه
+وانك مش تاخدي بكلام الناس اي كان الناس كلامها كتير تركزي في الي انتي بتعمليه وتبقي واثقه في نفسك و تتكلمي قدام اي حد مهما كان مين ومش تخافي عادي لو اتلغبطي وارد عادي جدا الصح انك تحولي مره واتنين وتلاته لحد ما تقدري وتبقي قويه كده لانك اصلا قدها و الموضوع سهل عايز منك تجربه بس بابا واثق فيكي انك تقدري 
+واثق انك تقدري علي اي حاجه وكل حاجه يا بنوتي " readonly
+    ></textarea>
+
+          
+    </button>
+
+    <p class="small" style="color:red">
+     
+    </p>
+  </div>
+</section>
+
+<!-- رسالة بابا بنفس استايل العداد -->
+<section class="section">
+  <div class="message-box">
+    <h2>كلام بابا الحلو لبنوته العسوله ❤️</h2>
+
+    <div class="message-text">
+       بصي بقا بنوتي الجميله العسوله انتي مش عارف اقولك ايه انا عارف انك فرحانه اوووي اووووي دلوقتي بس لازم افرحك اكتر برساله زي دي
+بصي انتي حبيبتي وروحي وبنتي وكل حاجه ليا صحبتي وقلبي وعقلي وحياتي كلها وكل ما ليا في الحياه هوا انتي انتي حاجة كبيره اوووووي اوووووي بالنسبه لي انتي اصلا حاجة كبيرههه كده كده بنوتي كل حياتي كلي حرفيا هفضل احبككك كده علطول طول حياتي لحد ما تنوري بيني وتبقي مراتي وام عيالي و يعدي الايام واحنا مع بعض يا عسل علطول دايما ونبقي في سعاده وفرح كده زي ما متعودين ربنا يخليكي ليا يا بنوتي وحبيبتي وكل حاجه 
+وتفضلي معايا كده قرفاني وتعباني كده بهزر بهزر الله علي قلبي زي العسللل اصلا و ببقي مبسوط اوووي وانتي معايا كدهه كدهه
+بحبككككككككككككككك اووووووووووووووووي بحبكككككككككككككك
+بعشقككككككككككككك
+بدمنككككككك ❤️
+    </div>
+  </div>
+</section>
+
+<footer>Made by Baba ❤️</footer>
+
+</div>
+</main>
+
+<script>
+
+/* رمز الدخول */
+const SECRET_CODE = "10.29";
+
+/* التنقل */
+const screens = [
+  "codeScreen",
+  "heartScreen",
+  "surpriseScreen",
+  "countdownScreen"
+];
+
+function showScreen(id) {
+  screens.forEach(screen => {
+    document.getElementById(screen).style.display =
+      screen === id ? "flex" : "none";
+  });
+
+  document.getElementById("home").style.display =
+    id === "home" ? "block" : "none";
+
+  if (id === "home") {
+    window.scrollTo(0, 0);
+  }
+}
+
+/* التحقق من الرمز */
+document.getElementById("enterBtn").onclick = function() {
+
+  const entered =
+    document.getElementById("codeInput").value.trim();
+
+  if (entered === SECRET_CODE) {
+    document.getElementById("codeError").textContent = "";
+    showScreen("heartScreen");
+  } else {
+    document.getElementById("codeError").textContent =
+      "لاااااااااا مش دهههههههه ❤️";
+  }
+};
+
+document.getElementById("codeInput").onkeydown = function(e) {
+  if (e.key === "Enter") {
+    document.getElementById("enterBtn").click();
+  }
+};
+
+/* فتح القلب */
+document.getElementById("heartButton").onclick = function() {
+  showScreen("surpriseScreen");
+};
+
+/* العد التنازلي والانتقال التلقائي */
+document.getElementById("startCountdown").onclick = function() {
+
+  showScreen("countdownScreen");
+
+  let remaining = 10;
+  const number = document.getElementById("countNumber");
+
+  number.textContent = remaining;
+
+  const interval = setInterval(function() {
+
+    remaining--;
+    number.textContent = remaining;
+
+    if (remaining <= 0) {
+      clearInterval(interval);
+      showScreen("home");
+    }
+
+  }, 1000);
+};
+
+/* عداد التعارف */
+const startDate = new Date(2023, 9, 1);
+
+function updateTimer() {
+
+  let diff = Math.max(0, Date.now() - startDate.getTime());
+  const totalSeconds = Math.floor(diff / 1000);
+
+  const years = Math.floor(totalSeconds / 31536000);
+  const months = Math.floor((totalSeconds % 31536000) / 2592000);
+  const days = Math.floor((totalSeconds % 2592000) / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const values = [
+    ["سنين", years],
+    ["شهور", months],
+    ["يوم", days],
+    ["ساعة", hours],
+    ["دقيقة", minutes],
+    ["ثانية", seconds]
+  ];
+
+  document.getElementById("timerGrid").innerHTML =
+    values.map(([label, value]) => `
+      <div class="unit">
+        <strong>${value}</strong>
+        <span>${label}</span>
+      </div>
+    `).join("");
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+/* إظهار وإخفاء العداد */
+document.getElementById("toggleTimer").onclick = function() {
+
+  const area = document.getElementById("timerArea");
+  const isHidden = area.style.display === "none";
+
+  area.style.display = isHidden ? "block" : "none";
+
+  this.textContent = isHidden
+    ? "إخفاء العداد"
+    : "افتحي عداد التعارف";
+};
+
+/* الكروت الأربعة */
+const cardData = [
+  ["انا الاووووووووللللللل😂❤️", "محبتش"],
+  ["انا التانننننننيييييي😂❤️", "ولا بحب"],
+  ["أنا التاللللللللتتتتتتتتت😂❤️", "ولا هحب حد"],
+  [
+    "أنا الراببيببععععععععع😂❤️",
+    "زي ما حبيتك يا بنوتي يا حبيبتي يا كل حاجة ليا و اجمل حاجه في حياتي"
+  ]
+];
+
+function createCards(data, containerId) {
+
+  const container = document.getElementById(containerId);
+
+  data.forEach(([front, back]) => {
+
+    const card = document.createElement("div");
+
+    card.className = "flip-card";
+    card.textContent = front;
+
+    let flipped = false;
+
+    card.onclick = function() {
+      flipped = !flipped;
+      card.textContent = flipped ? back : front;
+    };
+
+    container.appendChild(card);
+
+  });
+}
+
+createCards(cardData, "cards");
+
+/* الوعود العشرة */
+const promiseData = [
+  ["الوعد الأول ❤️", "أوعدك إني افضل امانك مهما حصل و اكون ضهرك في اي موقف."],
+  ["الوعد التاني ❤️", "أوعدك إني افضل احبك في كل وقت اكنو لاول مره."],
+  ["الوعد التالت ❤️", "أوعدك إني افضل جنبك مهما حصل."],
+  ["الوعد الرابع ❤️", "أوعدك اني افضل ليا انتي ليا و انا ليكي مهما بعدت المسافات."],
+  ["الوعد الخامس ❤️", "أوعدك ان مش مجرد خناقه تخليني اغير طريقتي معاكي."],
+  ["الوعد السادس ❤️", "أوعدك اني اخلي بالي من نفسي."],
+  ["الوعد السابع ❤️", "أوعدك ان لو لينل نصيب مع بعض هعمل الي حلمت بيه ."],
+  ["الوعد التامن ❤️", "أوعدك إني أفرحك طول العمر و اعوضك عن كل حاجه."],
+  ["الوعد التاسع ❤️", "أوعدك إني اراعي ربنا بيكي وافضل احبك علطول و حبك ي قلبي يزيد ."],
+  ["الوعد العاشر ❤️", "أوعدك ان هعمل كل حاجه علشان تبقي مراتي وام عيالي ."]
+];
+
+createCards(promiseData, "promiseCards");
+
+/* حفظ الرسالة بنسخها */
+document.getElementById("saveNote").onclick = async function() {
+
+  const value = document.getElementById("note").value.trim();
+
+  if (!value) {
+    alert("اكتبي رسالتك الأول ❤️");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(value);
+    alert("اتنسخت الرسالة بنجاح ❤️");
+  } catch (e) {
+    document.getElementById("note").select();
+    alert("حددي الرسالة وانسخيها يدويًا.");
+  }
+
+};
+
+</script>
+
+</body>
+</html>
